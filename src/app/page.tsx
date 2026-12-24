@@ -1,69 +1,130 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
 
+const sections = [
+  { id: "section-1", eyebrow: "01", title: "Start", accent: "Make it memorable" },
+  { id: "section-2", eyebrow: "02", title: "Discover", accent: "Every detail matters" },
+  { id: "section-3", eyebrow: "03", title: "Imagine", accent: "Build something different" },
+  { id: "section-4", eyebrow: "04", title: "Create", accent: "Turn ideas into reality" },
+  { id: "section-5", eyebrow: "05", title: "Explore", accent: "Go beyond the expected" },
+  { id: "section-6", eyebrow: "06", title: "Refine", accent: "Keep improving" },
+  { id: "section-7", eyebrow: "07", title: "Celebrate", accent: "Enjoy the final result" },
+];
+
 export default function Home() {
+  const [activeSection, setActiveSection] = useState(0);
+  const isNavigating = useRef(false);
+  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const navigateTo = (index: number) => {
+    const nextIndex = Math.max(0, Math.min(sections.length - 1, index));
+    isNavigating.current = true;
+    document.getElementById(sections[nextIndex].id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    navigationTimer.current = setTimeout(() => {
+      isNavigating.current = false;
+    }, 900);
+  };
+
+  useEffect(() => {
+    const onWheel = (event: WheelEvent) => {
+      if (isNavigating.current || Math.abs(event.deltaY) < 20) return;
+
+      event.preventDefault();
+      navigateTo(activeSection + (event.deltaY > 0 ? 1 : -1));
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowDown" || event.key === "PageDown") {
+        event.preventDefault();
+        navigateTo(activeSection + 1);
+      }
+      if (event.key === "ArrowUp" || event.key === "PageUp") {
+        event.preventDefault();
+        navigateTo(activeSection - 1);
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKeyDown);
+      if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    };
+  }, [activeSection]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) {
+          const index = sections.findIndex((section) => section.id === visible.target.id);
+          if (index >= 0) setActiveSection(index);
+        }
+      },
+      { threshold: [0.25, 0.55, 0.75] },
+    );
+
+    sections.forEach((section) => {
+      const element = document.getElementById(section.id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <main className={styles.scrollContainer}>
+      {sections.map((section, index) => (
+        <section
+          key={section.id}
+          id={section.id}
+          className={`${styles.section} ${styles[`theme${index + 1}`]}`}
+          aria-label={section.title}
+        >
+          <div className={styles.orb} aria-hidden="true" />
+          <div className={styles.content}>
+            <p className={styles.eyebrow}>{section.eyebrow} / 07</p>
+            <h1>{section.title}</h1>
+            <p className={styles.accent}>{section.accent}</p>
+          </div>
+          {index < sections.length - 1 && (
+            <button
+              className={styles.scrollHint}
+              type="button"
+              onClick={() => navigateTo(index + 1)}
+              aria-label={`Go to ${sections[index + 1].title}`}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              <span>Scroll</span>
+              <span className={styles.arrow}>↓</span>
+            </button>
+          )}
+        </section>
+      ))}
+
+      <nav className={styles.dots} aria-label="Section navigation">
+        {sections.map((section, index) => (
+          <button
+            key={section.id}
+            type="button"
+            className={index === activeSection ? styles.activeDot : ""}
+            onClick={() => navigateTo(index)}
+            aria-label={`Go to section ${index + 1}: ${section.title}`}
+            aria-current={index === activeSection ? "true" : undefined}
+          />
+        ))}
+      </nav>
+    </main>
   );
 }
