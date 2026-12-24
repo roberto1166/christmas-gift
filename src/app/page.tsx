@@ -20,7 +20,7 @@ const sections = [
     id: "section-3",
     eyebrow: "03",
     title: "Para ti",
-    accent: "Sé que te encantan los accesorios y que tienes gustos muy específicos, así que quise elegir algo pensando en ti y en esos pequeños detalles que te hacen única. Espero que este próximo regalo te guste tanto como a mí me gusta verte feliz.",
+    accent: "Sé que te gustan los accesorios y que a veces tienes gustos muy específicos, así que escogí algo pensando en ti. Espero que este próximo regalo te guste tanto como a mí me gusta verte feliz.",
   },
   { id: "section-4", eyebrow: "04", title: "Create", accent: "Turn ideas into reality" },
   { id: "section-5", eyebrow: "05", title: "Explore", accent: "Go beyond the expected" },
