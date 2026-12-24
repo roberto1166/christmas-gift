@@ -54,53 +54,6 @@ const sections = [
   },
 ];
 
-function TypingLine({ text, visibleCount }: { text: string; visibleCount: number }) {
-  return (
-    <>
-      <span className={styles.screenReaderOnly}>{text}</span>
-      <span className={styles.textLayers} aria-hidden="true">
-        <span className={styles.textPlaceholder} aria-hidden="true">{text}</span>
-        <span className={styles.typedText} aria-hidden="true">{text.slice(0, visibleCount)}</span>
-        <span className={styles.reducedMotionText} aria-hidden="true">{text}</span>
-      </span>
-    </>
-  );
-}
-
-function SectionContent({
-  section,
-  active,
-}: {
-  section: (typeof sections)[number];
-  active: boolean;
-}) {
-  const [visibleCount, setVisibleCount] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    const total = section.title.length + section.accent.length;
-    let count = 0;
-    const timer = window.setInterval(() => {
-      count += 1;
-      setVisibleCount(count);
-      if (count >= total) window.clearInterval(timer);
-    }, 12);
-
-    return () => window.clearInterval(timer);
-  }, [active, section.title.length, section.accent.length]);
-
-  return (
-    <div className={styles.content} lang="es">
-      <p className={styles.eyebrow}>{section.eyebrow} / {String(sections.length).padStart(2, "0")}</p>
-      <h1><TypingLine text={section.title} visibleCount={visibleCount} /></h1>
-      <p className={styles.accent}>
-        <TypingLine text={section.accent} visibleCount={Math.max(0, visibleCount - section.title.length)} />
-      </p>
-    </div>
-  );
-}
-
 export default function Home() {
   const [activeSection, setActiveSection] = useState(0);
   const isNavigating = useRef(false);
@@ -187,11 +140,14 @@ export default function Home() {
           aria-label={section.title}
         >
           <div className={styles.orb} aria-hidden="true" />
-          <SectionContent
-            key={index === activeSection ? "active" : "inactive"}
-            section={section}
-            active={index === activeSection}
-          />
+          <div
+            className={`${styles.content} ${index === activeSection ? styles.activeContent : ""}`}
+            lang="es"
+          >
+            <p className={styles.eyebrow}>{section.eyebrow} / {String(sections.length).padStart(2, "0")}</p>
+            <h1>{section.title}</h1>
+            <p className={styles.accent}>{section.accent}</p>
+          </div>
           {index < sections.length - 1 && (
             <button
               className={styles.scrollHint}
