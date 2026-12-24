@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./page.module.css";
 
 const sections = [
-  { id: "section-1", eyebrow: "01", title: "Start", accent: "Make it memorable" },
+  {
+    id: "section-1",
+    eyebrow: "01",
+    title: "Te amo",
+    accent: "Me encanta compartir mi tiempo contigo y amo a la persona que he conocido a lo largo de todos estos años.",
+  },
   { id: "section-2", eyebrow: "02", title: "Discover", accent: "Every detail matters" },
   { id: "section-3", eyebrow: "03", title: "Imagine", accent: "Build something different" },
   { id: "section-4", eyebrow: "04", title: "Create", accent: "Turn ideas into reality" },
@@ -94,7 +99,7 @@ export default function Home() {
           aria-label={section.title}
         >
           <div className={styles.orb} aria-hidden="true" />
-          <div className={styles.content}>
+          <div className={styles.content} lang={index === 0 ? "es" : undefined}>
             <p className={styles.eyebrow}>{section.eyebrow} / 07</p>
             <h1>{section.title}</h1>
             <p className={styles.accent}>{section.accent}</p>
