@@ -44,7 +44,7 @@ const sections = [
     id: "section-7",
     eyebrow: "07",
     title: "Te cuidas",
-    accent: "Sé que te gusta cuidarte y esto que encontré es perfecto para ti, casi tiene tu nombre como yo te tengo gravada en mi para siempre.",
+    accent: "Sé que te gusta cuidarte y esto que encontré es perfecto para ti, casi tiene tu nombre como yo te tengo grabada en mí para siempre.",
   },
 ];
 
