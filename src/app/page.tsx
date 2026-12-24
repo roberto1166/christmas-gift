@@ -118,6 +118,25 @@ export default function Home() {
         </section>
       ))}
 
+      <div className={styles.festiveOverlay} aria-hidden="true">
+        <div className={styles.garland}>
+          {Array.from({ length: 20 }, (_, index) => <span key={index} />)}
+        </div>
+        {Array.from({ length: 42 }, (_, index) => (
+          <span
+            key={index}
+            className={styles.snowflake}
+            style={{
+              left: `${2 + (index * 37) % 96}%`,
+              width: `${3 + (index % 4)}px`,
+              height: `${3 + (index % 4)}px`,
+              animationDuration: `${10 + (index % 8)}s`,
+              animationDelay: `${-((index * 7) % 180) / 10}s`,
+            }}
+          />
+        ))}
+      </div>
+
       <nav className={styles.dots} aria-label="Section navigation">
         {sections.map((section, index) => (
           <button

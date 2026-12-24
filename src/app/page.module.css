@@ -112,6 +112,59 @@
   animation: bounce 1.8s ease-in-out infinite;
 }
 
+.festiveOverlay {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.garland {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-around;
+}
+
+.garland::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 100%;
+  border-top: 1px solid rgba(47, 66, 52, 0.4);
+}
+
+.garland span {
+  position: relative;
+  width: 7px;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 45% 45% 50% 50%;
+  background: #b15b52;
+  box-shadow: 0 0 7px rgba(177, 91, 82, 0.5);
+}
+
+.garland span:nth-child(3n + 2) {
+  background: #d3ae61;
+  box-shadow: 0 0 7px rgba(211, 174, 97, 0.6);
+}
+
+.garland span:nth-child(3n) {
+  background: #668971;
+  box-shadow: 0 0 7px rgba(102, 137, 113, 0.5);
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgba(54, 75, 66, 0.45);
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+}
+
 .dots {
   position: fixed;
   z-index: 10;
@@ -148,6 +201,17 @@
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(35px, calc(100dvh + 20px), 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
 }
 
 @media (max-width: 700px) {
