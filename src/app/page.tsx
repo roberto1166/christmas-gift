@@ -46,6 +46,12 @@ const sections = [
     title: "Te cuidas",
     accent: "Sé que te gusta cuidarte y esto que encontré es perfecto para ti, casi tiene tu nombre como yo te tengo grabada en mí para siempre.",
   },
+  {
+    id: "section-8",
+    eyebrow: "08",
+    title: "Con amor",
+    accent: "Espero que te gusten estos regalos. Los escogí pensando en ti, en las cosas que te gustan y en la persona que más amas. Me encanta compartir mi tiempo contigo y te amo.",
+  },
 ];
 
 export default function Home() {
@@ -130,7 +136,7 @@ export default function Home() {
         >
           <div className={styles.orb} aria-hidden="true" />
           <div className={styles.content} lang="es">
-            <p className={styles.eyebrow}>{section.eyebrow} / 07</p>
+            <p className={styles.eyebrow}>{section.eyebrow} / {String(sections.length).padStart(2, "0")}</p>
             <h1>{section.title}</h1>
             <p className={styles.accent}>{section.accent}</p>
           </div>

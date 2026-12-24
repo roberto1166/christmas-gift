@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Seven Sections",
-  description: "A full-screen scrolling experience",
+  title: "Para ti",
+  description: "Un mensaje especial para ti",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

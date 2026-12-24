@@ -25,7 +25,7 @@
   isolation: isolate;
 }
 
-.theme1 { --primary: #dce7df; --secondary: #17372b; }
+.theme1, .theme8 { --primary: #dce7df; --secondary: #17372b; }
 .theme2 { --primary: #e9d9c7; --secondary: #613521; }
 .theme3 { --primary: #cdd9e7; --secondary: #263d58; }
 .theme4 { --primary: #e8d8dd; --secondary: #5d2c3d; }
