@@ -8,7 +8,7 @@ const sections = [
     id: "section-1",
     eyebrow: "01",
     title: "Te amo",
-    accent: "Me encanta compartir mi tiempo contigo y amo a la persona que he conocido a lo largo de todos estos años.",
+    accent: "Me encanta compartir mi tiempo contigo y amo a la persona que he conocido a lo largo de todos estos años. Incluso los momentos más sencillos a tu lado se vuelven especiales para mí. Gracias por ser tú y por compartir tu vida conmigo.",
   },
   { id: "section-2", eyebrow: "02", title: "Discover", accent: "Every detail matters" },
   { id: "section-3", eyebrow: "03", title: "Imagine", accent: "Build something different" },
