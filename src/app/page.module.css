@@ -143,6 +143,7 @@
   border-radius: 45% 45% 50% 50%;
   background: #b15b52;
   box-shadow: 0 0 7px rgba(177, 91, 82, 0.5);
+  animation: twinkle ease-in-out infinite;
 }
 
 .garland span:nth-child(3n + 2) {
@@ -208,9 +209,18 @@
   to { transform: translate3d(35px, calc(100dvh + 20px), 0); }
 }
 
+@keyframes twinkle {
+  0%, 35%, 100% { opacity: 1; filter: brightness(1.2); }
+  45%, 80% { opacity: 0.3; filter: brightness(0.7); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowflake {
     display: none;
+  }
+
+  .garland span {
+    animation: none;
   }
 }
 

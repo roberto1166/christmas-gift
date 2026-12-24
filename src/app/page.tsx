@@ -120,9 +120,17 @@ export default function Home() {
 
       <div className={styles.festiveOverlay} aria-hidden="true">
         <div className={styles.garland}>
-          {Array.from({ length: 20 }, (_, index) => <span key={index} />)}
+          {Array.from({ length: 20 }, (_, index) => (
+            <span
+              key={index}
+              style={{
+                animationDuration: `${2800 + ((index * 7) % 11) * 230}ms`,
+                animationDelay: `${-((index * 13) % 20) * 210}ms`,
+              }}
+            />
+          ))}
         </div>
-        {Array.from({ length: 42 }, (_, index) => (
+        {Array.from({ length: 60 }, (_, index) => (
           <span
             key={index}
             className={styles.snowflake}
