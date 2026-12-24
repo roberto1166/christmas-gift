@@ -40,7 +40,12 @@ const sections = [
     title: "Conozco otros secretos",
     accent: "También conozco otros aspectos de ti, pero son un poco más privados, así que no te daré mucha información sobre eso aquí.",
   },
-  { id: "section-7", eyebrow: "07", title: "Celebrate", accent: "Enjoy the final result" },
+  {
+    id: "section-7",
+    eyebrow: "07",
+    title: "Te cuidas",
+    accent: "Sé que te gusta cuidarte y esto que encontré es perfecto para ti.",
+  },
 ];
 
 export default function Home() {
@@ -124,7 +129,7 @@ export default function Home() {
           aria-label={section.title}
         >
           <div className={styles.orb} aria-hidden="true" />
-          <div className={styles.content} lang={index < 6 ? "es" : undefined}>
+          <div className={styles.content} lang="es">
             <p className={styles.eyebrow}>{section.eyebrow} / 07</p>
             <h1>{section.title}</h1>
             <p className={styles.accent}>{section.accent}</p>
