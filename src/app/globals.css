@@ -24,7 +24,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-button,
-a {
+button {
   font: inherit;
 }
