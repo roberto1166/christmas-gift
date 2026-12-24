@@ -25,13 +25,13 @@
   isolation: isolate;
 }
 
-.theme1, .theme8 { --primary: #dce7df; --secondary: #17372b; }
-.theme2 { --primary: #e9d9c7; --secondary: #613521; }
-.theme3 { --primary: #cdd9e7; --secondary: #263d58; }
-.theme4 { --primary: #e8d8dd; --secondary: #5d2c3d; }
-.theme5 { --primary: #ded5ea; --secondary: #49365f; }
-.theme6 { --primary: #eee2b7; --secondary: #5d4c21; }
-.theme7 { --primary: #1f2b34; --secondary: #f1eadb; }
+.theme1, .theme8 { --primary: #d7e5d8; --secondary: #1c3c2b; }
+.theme2 { --primary: #edd9d6; --secondary: #692f32; }
+.theme3 { --primary: #f3ead7; --secondary: #533b28; }
+.theme4 { --primary: #d3e2d7; --secondary: #234632; }
+.theme5 { --primary: #e9d4cf; --secondary: #6a3030; }
+.theme6 { --primary: #ede4ca; --secondary: #59421f; }
+.theme7 { --primary: #223a30; --secondary: #f1eadb; }
 
 .content {
   position: relative;
