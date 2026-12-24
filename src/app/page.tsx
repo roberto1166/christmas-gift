@@ -32,7 +32,7 @@ const sections = [
     id: "section-5",
     eyebrow: "05",
     title: "Vida activa",
-    accent: "Sé que te gusta llevar una vida activa y que a veces no tenemos todo el tiempo que quisiéramos para eso. Por eso escogí este pequeño regalo pensando en ti y en esos momentos que puedes dedicarte.",
+    accent: "También sé que tratas de llevar una vida activa, aunque a veces no nos da tiempo para eso. Este regalo es para que puedas usarlo en esos momentos.",
   },
   { id: "section-6", eyebrow: "06", title: "Refine", accent: "Keep improving" },
   { id: "section-7", eyebrow: "07", title: "Celebrate", accent: "Enjoy the final result" },
