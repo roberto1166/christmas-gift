@@ -169,29 +169,49 @@
 .dots {
   position: fixed;
   z-index: 10;
-  right: 28px;
+  right: 12px;
   top: 50%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  color: #1f2b34;
   transform: translateY(-50%);
 }
 
+.lightDots {
+  color: #f1eadb;
+}
+
 .dots button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.dots button::before {
+  content: "";
   width: 8px;
   height: 8px;
-  padding: 0;
   border: 1px solid currentColor;
   border-radius: 50%;
   background: transparent;
-  color: #1f2b34;
-  cursor: pointer;
   transition: 200ms ease;
 }
 
-.dots button.activeDot {
+.dots button.activeDot::before {
   background: currentColor;
   transform: scale(1.35);
+}
+
+.dots button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  border-radius: 50%;
 }
 
 @keyframes reveal {
@@ -243,10 +263,10 @@
   }
 
   .dots {
-    right: 14px;
+    right: 0;
   }
 
-  .dots button {
+  .dots button::before {
     width: 7px;
     height: 7px;
   }

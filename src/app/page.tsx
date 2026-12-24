@@ -98,9 +98,14 @@ export default function Home() {
     return () => {
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
-      if (navigationTimer.current) clearTimeout(navigationTimer.current);
     };
   }, [activeSection]);
+
+  useEffect(() => {
+    return () => {
+      if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -181,7 +186,10 @@ export default function Home() {
         ))}
       </div>
 
-      <nav className={styles.dots} aria-label="Section navigation">
+      <nav
+        className={`${styles.dots} ${activeSection === 6 ? styles.lightDots : ""}`}
+        aria-label="Section navigation"
+      >
         {sections.map((section, index) => (
           <button
             key={section.id}
