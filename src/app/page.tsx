@@ -50,7 +50,7 @@ const sections = [
     id: "section-8",
     eyebrow: "08",
     title: "Con amor",
-    accent: "Espero que te gusten estos regalos. Los escogí pensando en ti, en las cosas que te gustan y en la persona que más amas. Me encanta compartir mi tiempo contigo y te amo.",
+    accent: "Espero que te gusten estos regalos. Los escogí pensando en ti, en las cosas que te gustan y quise hacer algo especial. Agradezco cada momento contigo y espero pasar muchos mas y seguir conociendo mas de ti.",
   },
 ];
 
